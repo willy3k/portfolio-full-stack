@@ -5,8 +5,10 @@ export default function Sobre() {
   return (
     <Secao id="sobre" className="secao-sobre secao-sem-indice">
       <div className="sobre-conteudo">
-        <h2>{EU.sobreTitulo}</h2>
-        <p className="sobre-introducao">{EU.sobre}</p>
+        <div className="sobre-topo">
+          <h2>{EU.sobreTitulo}</h2>
+          <p className="sobre-introducao">{EU.sobre}</p>
+        </div>
 
         <div className="sobre-objetivos">
           {EU.sobreInteresses?.map((item) => (

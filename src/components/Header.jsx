@@ -13,6 +13,7 @@ const LINKS = [
 
 export default function Header() {
   const [ativo, setAtivo] = useState("inicio");
+  const [menuAberto, setMenuAberto] = useState(false);
 
   // sublinha no menu a seção que está na tela
   useEffect(() => {
@@ -31,23 +32,45 @@ export default function Header() {
   return (
     <header>
       <nav className="largo">
-        <a className="logo" href="#inicio">
+        <a className="logo" href="#inicio" onClick={() => setMenuAberto(false)}>
           {EU.nome}
           <b>.</b>
           {EU.sobrenome}
         </a>
-        <ul>
+        <ul id="menu-navegacao" className={menuAberto ? "aberto" : ""}>
           {LINKS.map(([id, texto]) => (
             <li key={id}>
-              <a href={`#${id}`} className={ativo === id ? "ativo" : ""}>
+              <a
+                href={`#${id}`}
+                className={ativo === id ? "ativo" : ""}
+                onClick={() => setMenuAberto(false)}
+              >
                 {texto}
               </a>
             </li>
           ))}
         </ul>
-        <a className="conversar" href="#contato">
-          Vamos conversar
-        </a>
+        <div className="nav-acoes">
+          <a
+            className="conversar"
+            href="#contato"
+            onClick={() => setMenuAberto(false)}
+          >
+            Vamos conversar
+          </a>
+          <button
+            type="button"
+            className={`menu-botao ${menuAberto ? "aberto" : ""}`}
+            aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuAberto}
+            aria-controls="menu-navegacao"
+            onClick={() => setMenuAberto((aberto) => !aberto)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
       </nav>
     </header>
   );
