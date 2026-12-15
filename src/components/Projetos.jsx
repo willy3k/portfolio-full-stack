@@ -3,12 +3,7 @@ import Secao from "./Secao.jsx";
 
 export default function Projetos() {
   return (
-    <Secao id="projetos" className="secao-projetos">
-      <aside className="projetos-indice" aria-label="Índice da seção">
-        <strong>[02]</strong>
-        <span>/projetos</span>
-      </aside>
-
+    <Secao id="projetos" className="secao-projetos secao-sem-indice">
       <div className="projetos-conteudo">
         <h2>
           Projetos

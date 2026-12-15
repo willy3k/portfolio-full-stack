@@ -43,11 +43,18 @@ export const EU = {
   ],
   experiencias: [
     {
-      cargo: "Desenvolvedor Web Freelancer",
+      cargo: "Desenvolvedor  Freelancer",
       empresa: "Freelancer",
       periodo: "Atual",
       area: "Tecnologia",
-      descricao: "Criação de sites para negócios, do planejamento à publicação, com foco em presença digital e contato com clientes."
+      descricao: "Criação de sites, sistema e automação para negócios, do planejamento à publicação, com foco em presença digital e contato com clientes."
+    },
+    {
+      cargo: "Costureiro",
+      empresa: "Fenix Confecções",
+      periodo: "2023 - 2024",
+      area: "Costura",
+      descricao: "Criação de peças de vestuário, seguindo padrões de qualidade e prazos estabelecidos."
     }
   ],
   servicos: [

@@ -5,6 +5,7 @@ import Hero from "./components/Hero.jsx";
 import Sobre from "./components/Sobre.jsx";
 import Projetos from "./components/Projetos.jsx";
 import Servicos from "./components/Servicos.jsx";
+import Ferramentas from "./components/Ferramentas.jsx";
 import Experiencia from "./components/Experiencia.jsx";
 import Contato from "./components/Contato.jsx";
 import Footer from "./components/Footer.jsx";
@@ -24,6 +25,7 @@ export default function App() {
         <Sobre />
         <Projetos />
         <Servicos />
+        <Ferramentas />
         <Experiencia />
         <Contato />
       </main>

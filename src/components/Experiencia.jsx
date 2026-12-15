@@ -3,12 +3,7 @@ import Secao from "./Secao.jsx";
 
 export default function Experiencia() {
   return (
-    <Secao id="experiencia" className="secao-experiencia">
-      <aside className="experiencia-indice" aria-label="Índice da seção">
-        <strong>[05]</strong>
-        <span>/experiencia</span>
-      </aside>
-
+    <Secao id="experiencia" className="secao-experiencia secao-sem-indice">
       <div className="experiencia-conteudo">
         <h2>
           Experiência

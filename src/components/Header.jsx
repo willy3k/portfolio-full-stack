@@ -6,6 +6,7 @@ const LINKS = [
   ["sobre", "Sobre"],
   ["projetos", "Projetos"],
   ["servicos", "Serviços"],
+  ["ferramentas", "Ferramentas"],
   ["experiencia", "Carreira"],
   ["contato", "Contato"],
 ];

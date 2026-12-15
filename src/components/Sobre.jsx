@@ -3,12 +3,7 @@ import Secao from "./Secao.jsx";
 
 export default function Sobre() {
   return (
-    <Secao id="sobre" className="secao-sobre">
-      <aside className="sobre-indice" aria-label="Índice da seção">
-        <strong>[01]</strong>
-        <span>/sobre</span>
-      </aside>
-
+    <Secao id="sobre" className="secao-sobre secao-sem-indice">
       <div className="sobre-conteudo">
         <h2>{EU.sobreTitulo}</h2>
         <p className="sobre-introducao">{EU.sobre}</p>
