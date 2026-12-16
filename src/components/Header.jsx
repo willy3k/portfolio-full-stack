@@ -14,8 +14,9 @@ const LINKS = [
 export default function Header() {
   const [ativo, setAtivo] = useState("inicio");
   const [menuAberto, setMenuAberto] = useState(false);
+  const [progresso, setProgresso] = useState(0);
 
-  // sublinha no menu a seção que está na tela
+  // sublinha no menu a seção que está na tela e atualiza a barra de rolagem
   useEffect(() => {
     function aoRolar() {
       let atual = "inicio";
@@ -24,13 +25,22 @@ export default function Header() {
         if (secao && secao.getBoundingClientRect().top < 200) atual = id;
       });
       setAtivo(atual);
+
+      const altura = document.documentElement.scrollHeight - window.innerHeight;
+      setProgresso(altura > 0 ? Math.min(window.scrollY / altura, 1) : 0);
     }
-    window.addEventListener("scroll", aoRolar);
+    aoRolar();
+    window.addEventListener("scroll", aoRolar, { passive: true });
     return () => window.removeEventListener("scroll", aoRolar);
   }, []);
 
   return (
     <header>
+      <div
+        className="barra-scroll"
+        style={{ transform: `scaleX(${progresso})` }}
+        aria-hidden="true"
+      />
       <nav className="largo">
         <a className="logo" href="#inicio" onClick={() => setMenuAberto(false)}>
           {EU.nome}

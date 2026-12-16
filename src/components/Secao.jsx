@@ -7,10 +7,15 @@ export default function Secao({ id, className = "", children }) {
 
   useEffect(() => {
     const observador = new IntersectionObserver(
-      ([item]) => item.isIntersecting && setVisivel(true),
-      { threshold: 0.05 }
+      ([item]) => {
+        if (item.isIntersecting) {
+          setVisivel(true);
+          observador.disconnect();
+        }
+      },
+      { threshold: 0.02, rootMargin: "0px 0px -8% 0px" }
     );
-    observador.observe(ref.current);
+    if (ref.current) observador.observe(ref.current);
     return () => observador.disconnect();
   }, []);
 
